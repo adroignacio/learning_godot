@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cijpdht1jnl57"]
+
+[ext_resource type="Script" uid="uid://dhlemv73ouem4" path="res://personaje.gd" id="1_omvyu"]
+[ext_resource type="Texture2D" uid="uid://dlwsmf81awltx" path="res://tile_0112.png" id="2_omvyu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ukil5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_omvyu")
+}],
+"loop": true,
+"name": &"caminar_abajo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_omvyu")
+}],
+"loop": true,
+"name": &"caminar_arriba",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_omvyu")
+}],
+"loop": true,
+"name": &"caminar_derecha",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_omvyu")
+}],
+"loop": true,
+"name": &"caminar_izquierda",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_omvyu")
+}],
+"loop": true,
+"name": &"reposo",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7st5j"]
+
+[node name="Jugador" type="CharacterBody2D" unique_id=1006193155]
+script = ExtResource("1_omvyu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1800090902]
+sprite_frames = SubResource("SpriteFrames_ukil5")
+animation = &"reposo"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=318559670]
+shape = SubResource("RectangleShape2D_7st5j")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1635644537]
+zoom = Vector2(5, 5)
